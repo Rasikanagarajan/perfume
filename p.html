@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VELOUR — Luxury Fragrance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --rose:#f25b8a;
+  --violet:#7c3aed;
+  --amber:#f59e0b;
+  --teal:#0d9488;
+  --blush:#fce7f3;
+  --cream:#fffbf0;
+  --deep:#1a0a2e;
+  --text:#2d1b4e;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{width:14px;height:14px;border-radius:50%;background:var(--rose);position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .3s;mix-blend-mode:multiply;}
+.cur2{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--violet);position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .18s ease;opacity:.5;}
+
+/* PAGE SYSTEM */
+.page{display:none;animation:pgIn .7s ease;}
+.page.active{display:block;}
+@keyframes pgIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════ NAV ═══════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 50px;
+  background:rgba(255,251,240,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(242,91,138,.15);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:900;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:.06em;
+}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{
+  font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:#6b4d8a;text-decoration:none;cursor:none;
+  transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--rose),var(--violet));
+  transform:scaleX(0);transition:transform .3s;transform-origin:left;
+}
+.nav-links a:hover{color:var(--rose);}
+.nav-links a:hover::after,.nav-links a.active-nav::after{transform:scaleX(1);}
+.nav-links a.active-nav{color:var(--violet);}
+.nav-cta{
+  padding:10px 24px;border:none;border-radius:50px;cursor:none;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;
+  font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 4px 20px rgba(124,58,237,.3);
+  transition:transform .2s,box-shadow .2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(242,91,138,.4);}
+
+/* ═══════════════════════════════════
+   PAGE 1
+═══════════════════════════════════ */
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  padding-top:80px;position:relative;overflow:hidden;
+}
+.hero-bg-blob{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 30%, rgba(252,231,243,.9) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 20% 80%, rgba(237,233,254,.7) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 60% 70%, rgba(253,230,138,.4) 0%, transparent 60%);
+}
+.hero-left{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 50px 80px 60px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:50px;
+  background:linear-gradient(135deg,rgba(242,91,138,.12),rgba(124,58,237,.12));
+  border:1px solid rgba(242,91,138,.25);
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--violet);
+  margin-bottom:28px;width:fit-content;
+}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--rose);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,6vw,88px);line-height:.95;
+  font-weight:900;color:var(--deep);margin-bottom:6px;
+}
+h1 .italic{font-style:italic;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:17px;line-height:1.7;color:#6b4d8a;
+  max-width:380px;margin:24px 0 40px;font-weight:300;
+}
+.hero-btns{display:flex;gap:16px;align-items:center;margin-bottom:60px;}
+.btn-primary{
+  padding:16px 36px;border:none;border-radius:50px;cursor:none;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 6px 30px rgba(242,91,138,.4);
+  transition:transform .25s,box-shadow .25s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(242,91,138,.5);}
+.btn-outline{
+  padding:15px 32px;border-radius:50px;cursor:none;
+  border:1.5px solid rgba(124,58,237,.4);
+  background:transparent;color:var(--violet);
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  transition:all .3s;
+}
+.btn-outline:hover{background:rgba(124,58,237,.08);}
+.hero-stats{display:flex;gap:36px;}
+.stat-num{
+  font-family:'Playfair Display',serif;font-size:32px;font-weight:700;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9d7bb5;margin-top:2px;}
+
+/* Hero right — image mosaic */
+.hero-right{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  gap:12px;padding:90px 50px 50px 20px;
+}
+.hero-img-card{border-radius:20px;overflow:hidden;position:relative;}
+.hero-img-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.hero-img-card:hover img{transform:scale(1.05);}
+.hero-img-card:nth-child(1){grid-row:span 2;border-radius:30px;}
+.hero-img-card:nth-child(2){border-radius:20px 20px 6px 6px;}
+.hero-img-card:nth-child(3){border-radius:6px 6px 20px 20px;}
+.img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,10,46,.5) 0%,transparent 50%);
+  display:flex;align-items:flex-end;padding:18px;
+}
+.img-tag{
+  padding:5px 12px;border-radius:50px;
+  background:rgba(255,255,255,.9);
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--violet);font-weight:500;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  overflow:hidden;padding:20px 0;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  margin:0;
+}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 22s linear infinite;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:'Playfair Display',serif;font-size:18px;font-style:italic;
+  color:rgba(255,255,255,.85);padding:0 36px;letter-spacing:.05em;
+}
+.marquee-dot{color:rgba(255,255,255,.4);padding:0 8px;}
+
+/* ── ABOUT STRIP ── */
+.about-strip{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  min-height:550px;
+}
+.about-img-col{
+  position:relative;overflow:hidden;
+}
+.about-img-col img{width:100%;height:100%;object-fit:cover;}
+.about-img-col::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 60%,var(--cream));
+}
+.about-text-col{
+  background:var(--cream);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:70px 60px 70px 50px;
+}
+.section-label{
+  font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:'';width:28px;height:2px;background:var(--rose);}
+.about-text-col h2{
+  font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,52px);
+  font-weight:700;color:var(--deep);line-height:1.1;margin-bottom:20px;
+}
+.about-text-col h2 em{font-style:italic;color:var(--violet);}
+.about-text-col p{
+  font-size:16px;line-height:1.75;color:#6b4d8a;font-weight:300;margin-bottom:14px;
+}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+.atag{
+  padding:8px 18px;border-radius:50px;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;
+}
+.atag-rose{background:rgba(242,91,138,.1);color:var(--rose);border:1px solid rgba(242,91,138,.25);}
+.atag-violet{background:rgba(124,58,237,.1);color:var(--violet);border:1px solid rgba(124,58,237,.25);}
+.atag-amber{background:rgba(245,158,11,.1);color:#b45309;border:1px solid rgba(245,158,11,.25);}
+.atag-teal{background:rgba(13,148,136,.1);color:var(--teal);border:1px solid rgba(13,148,136,.25);}
+
+/* ── PRODUCTS SECTION ── */
+.products-section{padding:90px 60px;background:linear-gradient(180deg,var(--cream) 0%,#f9f0ff 100%);}
+.section-header{text-align:center;margin-bottom:60px;}
+.section-header h2{
+  font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,52px);
+  font-weight:700;color:var(--deep);margin-bottom:12px;
+}
+.section-header h2 em{font-style:italic;color:var(--rose);}
+.section-header p{font-size:16px;color:#9d7bb5;max-width:460px;margin:0 auto;line-height:1.6;}
+
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.prod-card{
+  background:#fff;border-radius:24px;overflow:hidden;
+  box-shadow:0 4px 24px rgba(124,58,237,.08);
+  transition:transform .35s,box-shadow .35s;cursor:none;
+}
+.prod-card:hover{transform:translateY(-8px);box-shadow:0 16px 50px rgba(242,91,138,.2);}
+.prod-img{height:260px;position:relative;overflow:hidden;}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.prod-card:hover .prod-img img{transform:scale(1.07);}
+.prod-badge{
+  position:absolute;top:14px;left:14px;
+  padding:5px 12px;border-radius:50px;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#fff;
+}
+.badge-new{background:linear-gradient(135deg,var(--rose),#e91e8c);}
+.badge-best{background:linear-gradient(135deg,var(--amber),#ef6c00);}
+.badge-ltd{background:linear-gradient(135deg,var(--teal),#0369a1);}
+.prod-info{padding:24px;}
+.prod-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--deep);margin-bottom:4px;}
+.prod-sub{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9d7bb5;margin-bottom:14px;}
+.prod-notes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.note{
+  padding:4px 10px;border-radius:50px;font-size:10px;letter-spacing:.06em;
+  background:rgba(124,58,237,.07);color:var(--violet);border:1px solid rgba(124,58,237,.15);
+}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;}
+.prod-price{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--rose);}
+.add-btn{
+  width:40px;height:40px;border-radius:50%;border:none;cursor:none;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(242,91,138,.35);transition:transform .2s;
+}
+.add-btn:hover{transform:scale(1.15);}
+
+/* ── FEATURE BANNER ── */
+.feature-banner{
+  margin:0 60px 90px;border-radius:32px;overflow:hidden;
+  position:relative;min-height:320px;
+  background:linear-gradient(135deg,#1a0a2e 0%,#3b0764 50%,#1e1b4b 100%);
+  display:flex;align-items:center;
+}
+.banner-bg-img{
+  position:absolute;inset:0;opacity:.25;
+}
+.banner-bg-img img{width:100%;height:100%;object-fit:cover;}
+.banner-content{
+  position:relative;z-index:2;padding:60px 70px;
+  display:flex;justify-content:space-between;align-items:center;width:100%;
+}
+.banner-left h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,52px);font-weight:700;color:#fff;
+  line-height:1.1;margin-bottom:14px;
+}
+.banner-left h2 em{font-style:italic;color:#f9a8d4;}
+.banner-left p{font-size:16px;color:rgba(255,255,255,.65);max-width:420px;line-height:1.6;}
+.banner-imgs{display:flex;gap:16px;}
+.banner-bottle{
+  width:100px;height:140px;border-radius:16px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.2);
+  transition:transform .3s;
+}
+.banner-bottle:hover{transform:translateY(-6px);}
+.banner-bottle img{width:100%;height:100%;object-fit:cover;}
+
+/* ── FOOTER P1 ── */
+footer{
+  background:var(--deep);padding:60px;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+}
+.footer-brand .logo{font-size:28px;margin-bottom:14px;display:block;}
+.footer-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.45);max-width:220px;}
+.footer-col h4{
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:20px;
+}
+.footer-col a{
+  display:block;font-size:13px;color:rgba(255,255,255,.6);
+  text-decoration:none;margin-bottom:10px;cursor:none;
+  transition:color .3s;
+}
+.footer-col a:hover{color:var(--rose);}
+.footer-bottom{
+  background:var(--deep);padding:20px 60px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.3);}
+
+
+/* ═══════════════════════════════════
+   PAGE 2
+═══════════════════════════════════ */
+.col-hero{
+  min-height:70vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.col-hero-bg{position:absolute;inset:0;}
+.col-hero-bg img{width:100%;height:100%;object-fit:cover;}
+.col-hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(26,10,46,.85) 0%,rgba(59,7,100,.7) 50%,rgba(15,23,42,.8) 100%);
+}
+.col-hero-content{
+  position:relative;z-index:2;padding:120px 70px 80px;max-width:650px;
+}
+.col-hero-content .hero-badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#f9a8d4;}
+.col-hero-content h1{color:#fff;font-size:clamp(46px,5.5vw,80px);}
+.col-hero-content h1 .italic{background:linear-gradient(135deg,#f9a8d4,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.col-hero-content p{font-size:17px;color:rgba(255,255,255,.65);line-height:1.7;margin:20px 0 36px;max-width:440px;}
+
+/* Filter bar */
+.filter-bar{
+  padding:30px 60px;background:#fff;
+  display:flex;gap:12px;align-items:center;
+  border-bottom:1px solid rgba(124,58,237,.1);
+  flex-wrap:wrap;
+}
+.filter-label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#9d7bb5;margin-right:8px;}
+.filter-btn{
+  padding:8px 20px;border-radius:50px;border:1.5px solid rgba(124,58,237,.2);
+  background:transparent;color:#6b4d8a;font-size:12px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;cursor:none;transition:all .25s;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 16px rgba(242,91,138,.3);
+}
+
+/* Big grid */
+.big-collection{padding:60px;background:linear-gradient(180deg,#fff 0%,#f9f0ff 100%);}
+.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:60px;}
+.col-card{
+  background:#fff;border-radius:20px;overflow:hidden;
+  box-shadow:0 2px 16px rgba(124,58,237,.07);
+  transition:transform .3s,box-shadow .3s;cursor:none;
+}
+.col-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(242,91,138,.18);}
+.col-card .img-wrap{height:220px;overflow:hidden;position:relative;}
+.col-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.col-card:hover .img-wrap img{transform:scale(1.08);}
+.col-card-info{padding:20px;}
+.col-card-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--deep);margin-bottom:4px;}
+.col-card-sub{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9d7bb5;margin-bottom:12px;}
+.col-card-foot{display:flex;justify-content:space-between;align-items:center;}
+.col-price{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--violet);}
+.heart-btn{
+  width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(242,91,138,.3);
+  background:rgba(242,91,138,.05);cursor:none;color:var(--rose);
+  font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:all .25s;
+}
+.heart-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose);}
+
+/* Featured row */
+.featured-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:60px;
+}
+.feat-big{
+  border-radius:28px;overflow:hidden;position:relative;min-height:440px;cursor:none;
+}
+.feat-big img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.feat-big-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,10,46,.85) 0%,transparent 55%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:36px;
+}
+.feat-big-tag{
+  padding:5px 14px;border-radius:50px;width:fit-content;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-weight:600;
+  margin-bottom:12px;
+}
+.feat-big h3{
+  font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#fff;
+  line-height:1.1;margin-bottom:8px;
+}
+.feat-big h3 em{font-style:italic;color:#f9a8d4;}
+.feat-big p{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:18px;line-height:1.5;}
+.feat-big-foot{display:flex;justify-content:space-between;align-items:center;}
+.feat-price{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#f9a8d4;}
+
+.feat-stack{display:flex;flex-direction:column;gap:20px;}
+.feat-small{
+  border-radius:20px;overflow:hidden;position:relative;flex:1;cursor:none;min-height:200px;
+}
+.feat-small img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .5s;}
+.feat-small:hover img{transform:scale(1.05);}
+.feat-small-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,10,46,.75) 0%,transparent 50%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:22px;
+}
+.feat-small h4{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:2px;}
+.feat-small span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+
+/* Testimonials */
+.testimonials{
+  padding:80px 60px;
+  background:linear-gradient(135deg,#1a0a2e 0%,#2e1065 100%);
+}
+.testi-header{text-align:center;margin-bottom:50px;}
+.testi-header h2{
+  font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);
+  font-weight:700;color:#fff;margin-bottom:10px;
+}
+.testi-header h2 em{font-style:italic;color:#f9a8d4;}
+.testi-header p{font-size:15px;color:rgba(255,255,255,.5);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.testi-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:32px;
+  backdrop-filter:blur(6px);
+}
+.stars{color:#f59e0b;font-size:14px;letter-spacing:3px;margin-bottom:14px;}
+.testi-card p{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:16px;line-height:1.7;color:rgba(255,255,255,.8);margin-bottom:20px;
+}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{
+  width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(249,168,212,.4);
+}
+.testi-avatar img{width:100%;height:100%;object-fit:cover;}
+.testi-name{font-size:13px;font-weight:500;color:#fff;margin-bottom:2px;}
+.testi-loc{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.08em;}
+
+/* Newsletter */
+.newsletter{
+  padding:90px 60px;background:var(--cream);
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.nl-left h2{
+  font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);
+  font-weight:700;color:var(--deep);line-height:1.1;margin-bottom:16px;
+}
+.nl-left h2 em{font-style:italic;color:var(--violet);}
+.nl-left p{font-size:16px;color:#9d7bb5;line-height:1.7;}
+.nl-right{display:flex;flex-direction:column;gap:16px;}
+.nl-form{display:flex;border-radius:50px;overflow:hidden;box-shadow:0 4px 24px rgba(124,58,237,.15);}
+.nl-form input{
+  flex:1;padding:18px 26px;border:none;font-family:'DM Sans',sans-serif;
+  font-size:14px;background:#fff;color:var(--deep);outline:none;
+}
+.nl-form button{
+  padding:18px 32px;border:none;cursor:none;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;
+  font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  white-space:nowrap;transition:opacity .3s;
+}
+.nl-form button:hover{opacity:.85;}
+.nl-perks{display:flex;gap:24px;}
+.nl-perk{display:flex;align-items:center;gap:8px;font-size:13px;color:#9d7bb5;}
+.nl-perk-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(242,91,138,.15),rgba(124,58,237,.15));
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+
+/* images grid on newsletter */
+.nl-imgs{display:flex;gap:10px;margin-top:20px;}
+.nl-img{
+  flex:1;height:90px;border-radius:12px;overflow:hidden;
+}
+.nl-img img{width:100%;height:100%;object-fit:cover;}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur2" id="cur2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">RASIKA</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="goPage(1)" id="n1" class="active-nav">Home</a></li>
+    <li><a href="#" onclick="goPage(2)" id="n2">Collection</a></li>
+    <li><a href="#" onclick="goPage(2)">About</a></li>
+    <li><a href="#" onclick="goPage(2)">Stores</a></li>
+  </ul>
+  <button class="nav-cta" onclick="goPage(2)">Shop Now</button>
+</nav>
+
+<!-- ████████████ PAGE 1 ████████████ -->
+<div class="page active" id="pg1">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-blob"></div>
+    <div class="hero-left">
+      <div class="hero-badge"><span></span> New Collection 2026</div>
+      <h1>Wear Your<br><span class="italic">Desires</span></h1>
+      <p class="hero-sub">Fragrances handcrafted from the world's rarest botanicals — where every drop tells a story you'll never forget.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goPage(2)">Explore Collection</button>
+        <button class="btn-outline" onclick="goPage(2)">View Lookbook</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">48+</div><div class="stat-label">Fragrances</div></div>
+        <div><div class="stat-num">12K</div><div class="stat-label">Happy Clients</div></div>
+        <div><div class="stat-num">22</div><div class="stat-label">Awards Won</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-card">
+        <img src="https://bellavitaorganic.com/cdn/shop/files/Date_woman_100_ml_1.jpg?v=1767772664&width=1000" alt="Perfume bottle luxury"/>
+        <div class="img-overlay"><span class="img-tag">Signature</span></div>
+      </div>
+      <div class="hero-img-card">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&q=85" alt="Floral fragrance"/>
+        <div class="img-overlay"><span class="img-tag">Floral</span></div>
+      </div>
+      <div class="hero-img-card">
+        <img src="https://images.stockcake.com/public/e/b/3/eb3d9618-4d24-4f60-bf9c-17168329eb84_large/elegant-perfume-bottle-stockcake.jpg" alt="Oud collection"/>
+        <div class="img-overlay"><span class="img-tag">Oriental</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Rose Absolue</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Oud de Minuit</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Jasmin Sauvage</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Ambre Douce</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Vetiver Noir</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Iris Royale</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Cedre & Miel</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Rose Absolue</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Oud de Minuit</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Jasmin Sauvage</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Ambre Douce</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Vetiver Noir</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Iris Royale</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Cedre & Miel</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip">
+    <div class="about-img-col">
+      <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=800&q=85" alt="Perfume atelier"/>
+    </div>
+    <div class="about-text-col">
+      <div class="section-label">Our Story</div>
+      <h2>Born from<br><em>Passion & Petals</em></h2>
+      <p>Since 1998, VELOUR has journeyed to the most remote corners of the world — Moroccan rose fields at dawn, Indonesian oud forests, Indian sandalwood groves — to bring you fragrances that live on your skin like a second soul.</p>
+      <p>Every bottle is a handmade work of art, filled with rare ingredients sourced directly from trusted farmers.</p>
+      <div class="about-tags">
+        <span class="atag atag-rose">Rose Absolute</span>
+        <span class="atag atag-violet">Rare Oud</span>
+        <span class="atag atag-amber">Amber & Honey</span>
+        <span class="atag atag-teal">Ethical Sourcing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section">
+    <div class="section-header">
+      <div class="section-label" style="justify-content:center;">Bestsellers</div>
+      <h2>Our Most <em>Loved</em> Scents</h2>
+      <p>Timeless fragrances that customers return to again and again — each one a world unto itself.</p>
+    </div>
+    <div class="products-grid">
+      <div class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&q=85" alt="Rose Elysée"/>
+          <span class="prod-badge badge-best">Bestseller</span>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Rose Élysée</div>
+          <div class="prod-sub">Eau de Parfum · 50ml</div>
+          <div class="prod-notes">
+            <span class="note">Bulgarian Rose</span><span class="note">Musk</span><span class="note">Patchouli</span>
+          </div>
+          <div class="prod-foot">
+            <span class="prod-price">₹4,800</span>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1590156206657-aec3e14e0b96?w=600&q=85" alt="Oud Noir"/>
+          <span class="prod-badge badge-new">New</span>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Oud Noir</div>
+          <div class="prod-sub">Extrait de Parfum · 50ml</div>
+          <div class="prod-notes">
+            <span class="note">Cambodian Oud</span><span class="note">Amber</span><span class="note">Vetiver</span>
+          </div>
+          <div class="prod-foot">
+            <span class="prod-price">₹7,200</span>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1595535873420-a599195b3f4a?w=600&q=85" alt="Soleil d'Or"/>
+          <span class="prod-badge badge-ltd">Limited</span>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Soleil d'Or</div>
+          <div class="prod-sub">Eau de Parfum · 100ml</div>
+          <div class="prod-notes">
+            <span class="note">Neroli</span><span class="note">Sandalwood</span><span class="note">Honey</span>
+          </div>
+          <div class="prod-foot">
+            <span class="prod-price">₹5,500</span>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE BANNER -->
+  <div class="feature-banner">
+    <div class="banner-bg-img">
+      <img src="https://images.unsplash.com/photo-1530968033775-2c92736b131e?w=1400&q=80" alt="Perfume lifestyle"/>
+    </div>
+    <div class="banner-content">
+      <div class="banner-left">
+        <h2>The Art of<br><em>Invisible Luxury</em></h2>
+        <p>Scent is the only sense tied directly to memory and emotion. Our perfumers craft fragrances that become part of your identity — invisible, yet unforgettable.</p>
+        <br/>
+        <button class="btn-primary" onclick="goPage(2)">Shop the Story</button>
+      </div>
+      <div class="banner-imgs">
+        <div class="banner-bottle">
+          <img src="https://5.imimg.com/data5/ANDROID/Default/2022/9/SC/KF/JX/160160204/product-jpeg.jpg" alt="bottle 1"/>
+        </div>
+        <div class="banner-bottle" style="margin-top:30px;">
+          <img src="https://cdn.pixabay.com/photo/2021/05/02/14/53/perfume-6223754_1280.jpg" alt="bottle 2"/>
+        </div>
+        <div class="banner-bottle">
+          <img src="https://i.pinimg.com/736x/a8/3f/e0/a83fe059e4ae1884da5e4b1972363e08.jpg" alt="bottle 3"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="logo">VELOUR</span>
+      <p>Handcrafted luxury fragrances made with the world's rarest botanicals. Est. 1998, Paris.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <a href="#">Floral</a><a href="#">Oriental</a><a href="#">Woody</a><a href="#">Fresh</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a><a href="#">Sustainability</a><a href="#">Press</a><a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Contact</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 VELOUR Parfumerie. All rights reserved.</p>
+    <p>Crafted with love in Paris 🌹</p>
+  </div>
+
+</div>
+
+<!-- ████████████ PAGE 2 ████████████ -->
+<div class="page" id="pg2">
+
+  <!-- COL HERO -->
+  <section class="col-hero">
+    <div class="col-hero-bg">
+      <img src="https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?w=1600&q=80" alt="Collection hero"/>
+    </div>
+    <div class="col-hero-content">
+      <div class="hero-badge"><span></span> Spring · Summer 2025</div>
+      <h1>The Full<br><span class="italic">Collection</span></h1>
+      <p>48 fragrances. Four families. One obsession — the pursuit of the perfect scent for every skin, every story, every soul.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Browse All</button>
+        <button class="btn-outline" style="border-color:rgba(255,255,255,.3);color:#f9a8d4;">View Gift Sets</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <span class="filter-label">Filter by:</span>
+    <button class="filter-btn active" onclick="setFilter(this)">All</button>
+    <button class="filter-btn" onclick="setFilter(this)">Floral</button>
+    <button class="filter-btn" onclick="setFilter(this)">Oriental</button>
+    <button class="filter-btn" onclick="setFilter(this)">Woody</button>
+    <button class="filter-btn" onclick="setFilter(this)">Fresh</button>
+    <button class="filter-btn" onclick="setFilter(this)">Gourmand</button>
+  </div>
+
+  <!-- FEATURED ROW -->
+  <section class="big-collection">
+    <div class="featured-row">
+      <div class="feat-big">
+        <img src="https://images.unsplash.com/photo-1588514912908-b1f170ef57db?w=900&q=85" alt="Minuit Absolu"/>
+        <div class="feat-big-overlay">
+          <span class="feat-big-tag">⭐ Editor's Choice</span>
+          <h3>Minuit<br><em>Absolu</em></h3>
+          <p>A breathtaking blend of Cambodian oud, Damascus rose, and smoked amber. For those who move through the night like poetry.</p>
+          <div class="feat-big-foot">
+            <span class="feat-price">₹8,400</span>
+            <button class="btn-primary">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+      <div class="feat-stack">
+        <div class="feat-small">
+          <img src="https://images.unsplash.com/photo-1557170334-a9632e77c6e4?w=700&q=85" alt="Velvet Bloom"/>
+          <div class="feat-small-overlay">
+            <h4>Velvet Bloom</h4>
+            <span>Floral · ₹4,200</span>
+          </div>
+        </div>
+        <div class="feat-small">
+          <img src="https://images.unsplash.com/photo-1575672553370-63d9aab6b06a?w=700&q=85" alt="Forêt Sacree"/>
+          <div class="feat-small-overlay">
+            <h4>Forêt Sacrée</h4>
+            <span>Woody · ₹5,100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLLECTION GRID -->
+    <div class="collection-grid">
+      <div class="col-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=85" alt=""/></div>
+        <div class="col-card-info">
+          <div class="col-card-name">Poudre Dorée</div>
+          <div class="col-card-sub">Gourmand · 50ml</div>
+          <div class="col-card-foot"><span class="col-price">₹3,900</span><button class="heart-btn">♡</button></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1590156206657-aec3e14e0b96?w=400&q=85" alt=""/></div>
+        <div class="col-card-info">
+          <div class="col-card-name">Iris Royale</div>
+          <div class="col-card-sub">Floral · 50ml</div>
+          <div class="col-card-foot"><span class="col-price">₹5,600</span><button class="heart-btn">♡</button></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=85" alt=""/></div>
+        <div class="col-card-info">
+          <div class="col-card-name">Cèdre & Miel</div>
+          <div class="col-card-sub">Woody · 100ml</div>
+          <div class="col-card-foot"><span class="col-price">₹6,200</span><button class="heart-btn">♡</button></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400&q=85" alt=""/></div>
+        <div class="col-card-info">
+          <div class="col-card-name">Mer de Nacre</div>
+          <div class="col-card-sub">Fresh · 75ml</div>
+          <div class="col-card-foot"><span class="col-price">₹4,400</span><button class="heart-btn">♡</button></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=400&q=85" alt=""/></div>
+        <div class="col-card-info">
+          <div class="col-card-name">Jasmin Sauvage</div>
+          <div class="col-card-sub">Floral · 50ml</div>
+          <div class="col-card-foot"><span class="col-price">₹4,900</span><button class="heart-btn">♡</button></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?w=400&q=85" alt=""/></div>
+        <div class="col-card-info">
+          <div class="col-card-name">Tabac Mystère</div>
+          <div class="col-card-sub">Oriental · 100ml</div>
+          <div class="col-card-foot"><span class="col-price">₹7,800</span><button class="heart-btn">♡</button></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1600612253971-2f928b2528da?w=400&q=85" alt=""/></div>
+        <div class="col-card-info">
+          <div class="col-card-name">Santal Blanc</div>
+          <div class="col-card-sub">Woody · 50ml</div>
+          <div class="col-card-foot"><span class="col-price">₹5,300</span><button class="heart-btn">♡</button></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1583467875263-d50ced4f89b0?w=400&q=85" alt=""/></div>
+        <div class="col-card-info">
+          <div class="col-card-name">Ambre Rosé</div>
+          <div class="col-card-sub">Oriental · 75ml</div>
+          <div class="col-card-foot"><span class="col-price">₹6,700</span><button class="heart-btn">♡</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="testi-header">
+      <div class="section-label" style="justify-content:center;color:#f9a8d4;">
+        <span style="width:28px;height:2px;background:#f9a8d4;display:inline-block;"></span>
+        Customer Love
+      </div>
+      <h2>What Our Clients <em>Say</em></h2>
+      <p>Over 12,000 fragrance lovers have chosen VELOUR as their signature scent.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Minuit Absolu is the most beautiful fragrance I've ever worn. I receive compliments everywhere I go. It truly feels like wearing liquid poetry."</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=100&q=80" alt=""/></div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Mumbai, India</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Rose Élysée is my everyday scent now. It's feminine yet powerful, and the longevity is incredible — lasts all day without reapplying."</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&q=80" alt=""/></div>
+          <div><div class="testi-name">Ananya Krishnan</div><div class="testi-loc">Chennai, India</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"I gifted Oud Noir to my husband and he's gotten more compliments in two weeks than in his entire life. VELOUR is absolutely worth every rupee."</p>
+        <div class="testi-author">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&q=80" alt=""/></div>
+          <div><div class="testi-name">Deepika Rao</div><div class="testi-loc">Bangalore, India</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="nl-left">
+      <div class="section-label">Stay Connected</div>
+      <h2>Get First Access to<br><em>New Arrivals</em></h2>
+      <p>Join our inner circle — be the first to discover new fragrances, exclusive offers, and behind-the-scenes stories from our perfumers.</p>
+      <div class="nl-imgs">
+        <div class="nl-img"><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=200&q=80" alt=""/></div>
+        <div class="nl-img"><img src="https://images.unsplash.com/photo-1566274360960-8db19eebd8e9?w=200&q=80" alt=""/></div>
+        <div class="nl-img"><img src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=200&q=80" alt=""/></div>
+        <div class="nl-img"><img src="https://images.unsplash.com/photo-1530968033775-2c92736b131e?w=200&q=80" alt=""/></div>
+      </div>
+    </div>
+    <div class="nl-right">
+      <div class="nl-form">
+        <input type="email" placeholder="Enter your email address..."/>
+        <button>Subscribe</button>
+      </div>
+      <div class="nl-perks">
+        <div class="nl-perk"><div class="nl-perk-icon">🎁</div> Exclusive offers</div>
+        <div class="nl-perk"><div class="nl-perk-icon">✨</div> Early access</div>
+        <div class="nl-perk"><div class="nl-perk-icon">📦</div> Free samples</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="logo">VELOUR</span>
+      <p>Handcrafted luxury fragrances made with the world's rarest botanicals. Est. 1998, Paris.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <a href="#">Floral</a><a href="#">Oriental</a><a href="#">Woody</a><a href="#">Fresh</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a><a href="#">Sustainability</a><a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Contact</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 VELOUR Parfumerie. All rights reserved.</p>
+    <p>Made with 🌹 in Paris</p>
+  </div>
+
+</div>
+
+<script>
+// Cursor
+const c=document.getElementById('cur'),c2=document.getElementById('cur2');
+let x2=0,y2=0;
+document.addEventListener('mousemove',e=>{
+  c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';
+  x2+=(e.clientX-x2)*.13;y2+=(e.clientY-y2)*.13;
+});
+(function anim(){requestAnimationFrame(anim);c2.style.left=x2+'px';c2.style.top=y2+'px';})();
+
+// Pages
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg'+n).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active-nav'));
+  const el=document.getElementById('n'+n);if(el)el.classList.add('active-nav');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Filters
+function setFilter(btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
